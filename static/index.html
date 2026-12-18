@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniPro 220 Bench Assistant</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="plate">OMNIPRO 220</span>
+    <span class="sub">Bench assistant, grounded in the owner's manual</span>
+  </div>
+  <div class="mode" role="group" aria-label="Answer source">
+    <button id="mode-claude" type="button" aria-pressed="false">Claude agent</button>
+    <button id="mode-ref" type="button" aria-pressed="true">Offline reference</button>
+  </div>
+  <div id="status" class="status" aria-live="polite">Checking…</div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main class="layout">
+  <section class="chat" aria-label="Conversation">
+    <div id="log" class="log" aria-live="polite"></div>
+    <div id="examples" class="examples" aria-label="Example questions"></div>
+    <form id="form" class="composer" autocomplete="off">
+      <label class="sr" for="q">Your question</label>
+      <textarea id="q" rows="2" maxlength="2000" placeholder="Ask about setup, polarity, duty cycle, a weld that looks wrong…"></textarea>
+      <button id="send" type="submit">Ask</button>
+    </form>
+  </section>
+
+  <aside class="bench" aria-label="Workbench tools">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="duty" aria-selected="true">Duty cycle</button>
+      <button role="tab" data-tab="polarity" aria-selected="false">Polarity</button>
+      <button role="tab" data-tab="trouble" aria-selected="false">Troubleshoot</button>
+      <button role="tab" data-tab="process" aria-selected="false">Process</button>
+      <button role="tab" data-tab="manual" aria-selected="false">Manual</button>
+    </nav>
+    <div id="tab-body" class="tab-body"></div>
+  </aside>
+</main>
+
+<div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-label="Manual page viewer">
+  <div class="viewer-bar">
+    <button type="button" id="v-prev" aria-label="Previous page">Prev</button>
+    <span id="v-title" class="v-title"></span>
+    <button type="button" id="v-next" aria-label="Next page">Next</button>
+    <span class="grow"></span>
+    <button type="button" id="v-out" aria-label="Zoom out">−</button>
+    <span id="v-zoom" class="v-zoom">100%</span>
+    <button type="button" id="v-in" aria-label="Zoom in">+</button>
+    <button type="button" id="v-fit">Fit</button>
+    <button type="button" id="v-close" aria-label="Close viewer">Close</button>
+  </div>
+  <div id="v-stage" class="v-stage"><img id="v-img" alt="" draggable="false"></div>
+  <p class="v-hint">Scroll to zoom, drag to pan, arrow keys change page, Esc closes.</p>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
